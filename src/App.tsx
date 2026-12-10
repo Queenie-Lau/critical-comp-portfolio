@@ -9,7 +9,7 @@ import ProjectPage from "./pages/ProjectPage";
 
 export default function App() {
   const path = useHashRoute();
-  const [paused, setPaused] = useState(
+  const [paused] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 
@@ -18,9 +18,13 @@ export default function App() {
   const isContact = path === "/contact";
 
   useEffect(() => {
-    const page = project?.title ?? (isAbout ? "About" : "Portfolio");
+    const page = project?.title ?? (isAbout ? "About" : isContact ? "Contact" : "Portfolio");
     document.title = `${page} | ${NAME.first} ${NAME.last}`;
   }, [project, isAbout, isContact]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [path]);
 
   let page = <Home />;
   if (isAbout) page = <About />;
@@ -29,7 +33,6 @@ export default function App() {
 
   return (
     <div className={paused ? "app is-paused" : "app"}>
-      <div className="paperOverlay"></div>
       <button
         className="skip-link"
         onClick={() => document.getElementById("main")?.focus()}
