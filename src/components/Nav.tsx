@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "../content";
+import logoImg from "../assets/flower-1.png";
 
 const LINKS = [
   { to: "#/", label: "Work", match: "/", works: true },
@@ -24,7 +25,7 @@ function useGreeting() {
 function Flower({ open }: { open: boolean }) {
   const petals = Array.from({ length: 8 }, (_, i) => i);
   return (
-    <svg className={`flower${open ? " is-open" : ""}`} viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+    <svg className={`flower${open ? " is-open" : ""}`} viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
       <g className="flower-spin">
         {petals.map((i) => (
           <g key={`o${i}`} className="petal" style={{ "--r": `${i * 45}deg`, "--i": i } as React.CSSProperties}>
@@ -66,20 +67,25 @@ export default function Nav({ path }: { path: string }) {
         <a
           href="#/"
           className="bar-logo"
+          aria-label="Home"
           onClick={(e) => {
             setOpen(false);
             // Already on the home route: the hash won't change, so scroll to the top ourselves.
             if (path === "/") { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }
           }}
         >
-          Home
+          <span className="bar-logo-flip">
+            <span className="bar-logo-face bar-logo-front">Home</span>
+            <span className="bar-logo-face bar-logo-back" aria-hidden="true">
+               <img src={logoImg} alt="Logo Image"></img>
+            </span>
+          </span>
         </a>
         <span className="bar-greeting" aria-live="off">{greeting}</span>
         <button className="bar-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           <span className="bar-btn-label" data-state={open ? "close" : "menu"}>
             <span>Menu</span><span>Close</span>
           </span>
-          {/* <Flower open={open} /> */}
         </button>
       </header>
 

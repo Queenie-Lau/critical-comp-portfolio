@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import ProjectPage from "./pages/ProjectPage";
+import CustomCursor from "./components/CustomCursor";
 
 export default function App() {
   const path = useHashRoute();
@@ -33,6 +34,7 @@ export default function App() {
 
   return (
     <div className={paused ? "app is-paused" : "app"}>
+      <CustomCursor />
       <button
         className="skip-link"
         onClick={() => document.getElementById("main")?.focus()}

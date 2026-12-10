@@ -1,9 +1,9 @@
 :root {
-  --blue: #0A2A5A;
+  --blue: #00426b;
   /* deep cyanotype navy */
-  --cyan: #a9d4ef;
+  --cyan: #b5e6ed;
   /* print highlight */
-  --cyan-deep: #5b97c4;
+  --cyan-deep: #3a98b8;
   --cream: #f3f0e2;
   --blue-soft: color-mix(in srgb, var(--blue) 14%, var(--cream));
   /* subtle fills */
@@ -29,7 +29,9 @@
 }
 
 /* ---------- Base ---------- */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -40,8 +42,11 @@ html {
 }
 
 body {
-  background: var(--blue);
-  color: var(--cream);
+  background-color: var(--blue);
+  background-image: radial-gradient(ellipse at 50% 42%,
+      color-mix(in srgb, var(--cyan-deep) 20%, var(--blue)) 0%,
+      var(--blue) 78%);
+  color: color-mix(in srgb, var(--cream) 90%, var(--cyan));
   font: 1.125rem/1.55 var(--font);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -319,12 +324,10 @@ h2 {
   transform: scale(1.5);
 }
 
-.bar-logo,
 .menu-mail {
   position: relative;
 }
 
-.bar-logo::after,
 .menu-mail::after {
   content: "";
   position: absolute;
@@ -338,10 +341,57 @@ h2 {
   transition: transform 0.4s var(--ease);
 }
 
-.bar-logo:hover::after,
 .menu-mail:hover::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+.bar-logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  perspective: 420px;
+  text-decoration: none;
+}
+
+.bar-logo-flip {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 3.4rem;
+  min-height: 1.6rem;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease);
+}
+
+.bar-logo:hover .bar-logo-flip,
+.bar-logo:focus-visible .bar-logo-flip {
+  transform: rotateY(180deg);
+}
+
+.bar-logo-face {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.bar-logo-back {
+  transform: rotateY(180deg);
+}
+
+.bar-logo-back img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.bar-logo:hover .bar-logo-back .flower-spin,
+.bar-logo:focus-visible .bar-logo-back .flower-spin {
+  transform: rotate(45deg);
 }
 
 /* ---------- Full-screen menu ---------- */
@@ -424,7 +474,7 @@ h2 {
   position: relative;
   height: 100svh;
   min-height: 640px;
-  padding: 5.5rem 0 0;
+  padding: 5.5rem 0 0;  background-size: 150px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -492,6 +542,8 @@ h2 {
   width: 100%;
   height: 100%;
   display: block;
+  mix-blend-mode: lighten;
+  filter: contrast(1.03) saturate(0.95);
 }
 
 .stage-cursor {
@@ -629,11 +681,7 @@ h2 {
 
 /* ---------- About / Project / Contact ---------- */
 .about,
-.project {
-  padding: 6rem var(--edge) 7rem;
-  min-height: 100svh;
-}
-
+.project,
 .contact {
   padding: 6rem var(--edge) 7rem;
   min-height: 100svh;
@@ -810,7 +858,9 @@ iframe {
     scroll-behavior: auto;
   }
 
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }
@@ -899,7 +949,7 @@ iframe {
 /* ---------- Landing: fly through the collage ---------- */
 .landing {
   position: relative;
-  height: 480svh;
+  height: 150svh;
 }
 
 .landing-sticky {
@@ -916,6 +966,8 @@ iframe {
   width: 100%;
   height: 100%;
   display: block;
+  /* mix-blend-mode: screen; */
+  filter: contrast(1.04) saturate(0.95);
 }
 
 .landing-ui {
@@ -952,14 +1004,14 @@ iframe {
   pointer-events: none;
 }
 
-/* ---------- Cyanotype finish: uneven exposure + paper fibre ---------- */
+/* ---------- Cyanotype finish: micro-crinkle & cotton fiber imprint ---------- */
 .landing-sticky::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, transparent 38%,var(--blue) 100%);
+  background: radial-gradient(ellipse at 50% 45%, transparent 42%, var(--blue) 100%);
 }
 
 body::after {
@@ -968,7 +1020,45 @@ body::after {
   inset: 0;
   z-index: 150;
   pointer-events: none;
-  opacity: 0.1;
-  mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.66  0 0 0 0 0.83  0 0 0 0 0.94  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-repeat: repeat;
+  background-size: 640px 640px, 480px 480px;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='micro-crinkle' x='0%' y='0%' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.18 0.34' numOctaves='5' seed='19' stitchTiles='stitch' result='folds'/><feDiffuseLighting in='folds' lighting-color='%23dff6fa' surfaceScale='1.8' result='emboss'><feDistantLight azimuth='35' elevation='40'/></feDiffuseLighting><feComponentTransfer in='emboss'><feFuncR type='gamma' amplitude='1.15' exponent='1.2' offset='-0.04'/><feFuncG type='gamma' amplitude='1.15' exponent='1.2' offset='-0.04'/><feFuncB type='gamma' amplitude='1.1' exponent='1.15' offset='-0.02'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23micro-crinkle)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'><filter id='fine-fibers' x='0%' y='0%' width='100%' height='100%'><feTurbulence type='turbulence' baseFrequency='1.35' numOctaves='4' seed='53' stitchTiles='stitch' result='fibers'/><feColorMatrix type='matrix' values='0.1 0 0 0 0.02   0 0.35 0 0 0.25   0 0 0.62 0 0.4   0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23fine-fibers)'/></svg>");
+}
+
+/* ---------- Custom image cursor ---------- */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  body,
+  a,
+  button,
+  .stage {
+    cursor: none;
+  }
+}
+
+.custom-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  /* above body::after (150) and loader (100) */
+  pointer-events: none;
+  will-change: transform;
+}
+
+.custom-cursor img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  transform: translate(-25%, -25%) rotate(-8deg);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.custom-cursor.is-down img {
+  transform: translate(-25%, -25%) scale(0.85) rotate(6deg);
 }
