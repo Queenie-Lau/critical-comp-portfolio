@@ -1,3 +1,6 @@
+import locatingPlaceImg from "./assets/test.jpeg";
+import faceGeneratorImg from "./assets/test.jpeg";
+
 export const NAME = { first: "queenie", last: "lau" };
 export const EMAIL = "queenie@newschool.edu";
 
@@ -34,6 +37,7 @@ export const PROJECTS: Project[] = [
     category: "Critical Computation",
     year: "2026",
     description: `This sketch interprets a memory written by Yun-Chen Lee about riding a single-seat chairlift up a quiet, snowless mountain in Japan. I never saw her photograph, so her words were my only reference. I focused on depth and repetition. Numbered chairs, support poles and cables shrink toward a distant point, suggesting the long, slow climb. A gradient sky and a broad green slope keep the setting calm, leaving the lift as the focus. Translating text into code meant deciding what the description left open, such as angle, spacing and shape. The result is less a copy of her photo than my reading of her memory.`,
+    image: locatingPlaceImg,
     link: "https://openprocessing.org/sketch/3001589/embed/?plusEmbedHash=28a520cb&userID=608883&plusEmbedTitle=true&show=sketch",
   },
   {
@@ -42,6 +46,7 @@ export const PROJECTS: Project[] = [
     category: "Critical Computation",
     year: "2026",
     description: `My original design sketch started out with an idea of featuring multiple Pompompurins transitioning from an angry state into a cheerful, smiling one surrounded by sparkles. Since we covered some great tools in class like sine and cosine for animations and shakes, and mapping mouse tracking with min and max functions, I wanted to explore vibe coding to see what I could accomplish and build using the tools I learned in class and in lab. Specifically, I chose to vibe code because I didn't initially know how to import or use the custom brush library effectively, nor how to build complex features like a subtle screen shake or a full particle system. I used this process as a learning tool to push far beyond what we covered in lecture. I learned how to upload and render external SVGs sourced online, and from there, I guided the AI to construct the interactive logic. I prompted it very specifically to build out the sad-state tear system with custom brush strokes flowing down the face, the happy-state heart and confetti particle generator, and the mouse-edge transition mechanics.  Through this assignment, I discovered how powerful code is for bridging static character art with real-time interactivity. By combining vector graphics with procedural elements like falling pastel tears and floating heart particles, Pompompurin truly comes to life. Working this way completely changes the design process because it allowed me to steer the AI assistant to handle the logic of the tools we learned, enabling me to learn from it while working alongside it.`,
+    image: faceGeneratorImg,
     link: "https://openprocessing.org/sketch/3014196/embed/?plusEmbedHash=150f20bd&userID=608883&plusEmbedTitle=true&show=sketch",
   },
   {
