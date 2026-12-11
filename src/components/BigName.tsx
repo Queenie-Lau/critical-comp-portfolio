@@ -14,7 +14,6 @@ const { smoothstep, clamp, lerp } = THREE.MathUtils;
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const seen = () => { try { return sessionStorage.getItem(LOADER_SEEN) === "1"; } catch { return false; } };
 
-/* ---------- Paper-collage textures (all drawn in code, no assets) ---------- */
 const toTex = (c: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 const canvas = (w: number, h: number) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
 const shadow = (g: CanvasRenderingContext2D) => { g.shadowColor = "rgba(0,0,0,0.3)"; g.shadowBlur = 10; g.shadowOffsetY = 4; };

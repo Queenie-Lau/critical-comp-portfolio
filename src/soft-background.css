@@ -1,0 +1,89 @@
+/* =========================================================
+   Soft optical cyanotype backgrounds
+   Colour diffusion + gentle blur + subtle grain.
+   Import this AFTER styles.css:  import "./soft-background.css";
+   ========================================================= */
+
+:root {
+    /* Out-of-focus pools of cyanotype light on deep navy. Tweak the last number (alpha) of each layer to taste. */
+    --soft:
+        radial-gradient(48% 42% at 16% 22%, rgba(46, 125, 184, 0.55), transparent 72%),
+        /* cyan glow, top left   */
+        radial-gradient(44% 46% at 86% 30%, rgba(91, 151, 196, 0.42), transparent 72%),
+        /* mid blue, right       */
+        radial-gradient(40% 36% at 52% 52%, rgba(169, 212, 239, 0.16), transparent 70%),
+        /* pale haze, centre     */
+        radial-gradient(60% 46% at 30% 108%, rgba(46, 125, 184, 0.5), transparent 72%),
+        /* rising glow, bottom   */
+        radial-gradient(36% 30% at 96% 4%, rgba(243, 240, 226, 0.1), transparent 70%);
+    /* faint cream bloom     */
+}
+
+body {
+    background: #051a3b;
+}
+
+/* One big fixed layer behind the whole site that drifts very slowly, so the colour seems to breathe. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--soft), linear-gradient(180deg, #0a2a5a, #051a3b);
+    filter: blur(40px);
+    opacity: 1;
+    transition: filter 1.2s ease, opacity 1.2s ease;
+    animation: diffuse 48s ease-in-out infinite alternate;
+    will-change: transform, filter, opacity;
+}
+
+@keyframes diffuse {
+    0% {
+        transform: translate3d(-2%, -1%, 0) scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(2%, 2%, 0) scale(1.08) rotate(3deg);
+    }
+
+    100% {
+        transform: translate3d(-1%, 3%, 0) scale(1.04) rotate(-2deg);
+    }
+}
+
+/* Sections that used a flat blue now let the soft layer show through. */
+.landing-sticky,
+.works {
+    background: transparent;
+}
+
+.loader,
+.landing-fade {
+    background: var(--soft), #0a2a5a;
+}
+
+/* Grain: a touch finer and slightly stronger so the blur never looks plastic. */
+body::after {
+    opacity: 0.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
+}
+
+/* Remove the radial pools once the fly-through / scroll completes. */
+body.is-done::before {
+    --soft: none;
+    background: linear-gradient(180deg, #0a2a5a, #051a3b);
+    filter: blur(80px);
+    opacity: 0.7;
+    animation: none;
+}
+
+.is-paused::before,
+.app.is-paused~ ::before {
+    animation: none;
+}

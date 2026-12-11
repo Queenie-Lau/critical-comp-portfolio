@@ -1,0 +1,262 @@
+/* About page: editorial, cyanotype "prints" you can move around */
+
+.about {
+    position: relative;
+}
+
+.about-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Title letters develop like a print under UV: overexposed, blurred, then sharp */
+.page-title .dev {
+    display: inline-block;
+    animation: develop 1.4s var(--ease-out, cubic-bezier(.2, .8, .2, 1)) backwards;
+}
+
+@keyframes develop {
+    from {
+        opacity: 0;
+        filter: blur(22px) brightness(2.6);
+        transform: translateY(0.18em) scale(1.04);
+    }
+}
+
+/* Step wedge: the tonal calibration strip from a darkroom, as graphic detail */
+.wedge {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 1.2rem;
+}
+
+.wedge span {
+    width: 1.1rem;
+    height: 1.7rem;
+    border: 1px solid color-mix(in srgb, var(--cream) 30%, transparent);
+    animation: wedgeIn 0.9s var(--ease-out, ease) backwards;
+}
+
+@keyframes wedgeIn {
+    from {
+        opacity: 0;
+        transform: scaleY(0.2);
+        transform-origin: bottom;
+    }
+}
+
+.about-tools {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.about-hint {
+    font: 400 0.8rem var(--second-font);
+    opacity: 0.6;
+    margin-left: 0.4rem;
+}
+
+/* The lamp that follows your cursor */
+.about-light {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 560px;
+    height: 560px;
+    margin: -280px 0 0 -280px;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.8s;
+    background: radial-gradient(closest-side, rgba(169, 212, 239, 0.28), rgba(91, 151, 196, 0.12) 45%, transparent 72%);
+}
+
+.about-light.on {
+    opacity: 1;
+}
+
+/* Editorial, off-grid layout (single column on small screens) */
+.about-stage {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.6rem 1.5rem;
+    margin-top: 2.5rem;
+    align-items: start;
+}
+
+.slip-wrap {
+    position: relative;
+    grid-column: 1 / -1;
+    animation: slipIn 1.3s var(--ease-out, ease) backwards;
+    animation-delay: calc(350ms + var(--i) * 170ms);
+}
+
+@keyframes slipIn {
+    from {
+        opacity: 0;
+        transform: translateY(34px);
+        filter: blur(14px) brightness(2.2);
+    }
+}
+
+@media (min-width: 820px) {
+    .s1 {
+        grid-column: 1 / span 8;
+    }
+
+    .s2 {
+        grid-column: 7 / span 6;
+    }
+
+    .s3 {
+        grid-column: 2 / span 6;
+    }
+
+    .s4 {
+        grid-column: 7 / span 6;
+        margin-top: -1.5rem;
+    }
+
+    .s5 {
+        grid-column: 1 / span 7;
+    }
+
+    .s6 {
+        grid-column: 6 / span 7;
+        margin-top: -1rem;
+    }
+
+    .s7 {
+        grid-column: 3 / span 6;
+    }
+}
+
+.slip {
+    position: relative;
+    padding: 2.1rem 1.5rem 1.4rem;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+    will-change: transform;
+    background: linear-gradient(160deg, rgba(169, 212, 239, 0.11), rgba(243, 240, 226, 0.03));
+    border: 1px solid color-mix(in srgb, var(--cream) calc(24% + var(--lit, 0) * 40%), transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 40px rgba(169, 212, 239, 0.06), 0 12px 40px rgba(2, 12, 30, 0.35), 0 0 calc(var(--lit, 0) * 46px) rgba(169, 212, 239, calc(var(--lit, 0) * 0.4));
+    color: color-mix(in srgb, var(--cream) calc(76% + var(--lit, 0) * 24%), var(--cyan, #a9d4ef));
+    transition: border-color 0.3s;
+}
+
+.slip.is-dragging {
+    cursor: grabbing;
+}
+
+.slip p {
+    margin: 0;
+    font: 500 clamp(1.05rem, 1.7vw, 1.45rem)/1.42 var(--font);
+    letter-spacing: -0.01em;
+}
+
+.lead .slip p {
+    font-size: clamp(1.5rem, 3vw, 2.6rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+/* print-room details: index number, crop marks, grip */
+.slip-no {
+    position: absolute;
+    left: 1.5rem;
+    top: 0.85rem;
+    font: 500 0.72rem var(--second-font);
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+}
+
+.slip::before,
+.slip::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 0 solid color-mix(in srgb, var(--cream) 70%, transparent);
+    pointer-events: none;
+}
+
+.slip::before {
+    left: -6px;
+    top: -6px;
+    border-width: 1px 0 0 1px;
+}
+
+.slip::after {
+    right: -6px;
+    bottom: -6px;
+    border-width: 0 1px 1px 0;
+}
+
+.slip-grip {
+    position: absolute;
+    right: 0.9rem;
+    top: 0.8rem;
+    width: 22px;
+    height: 14px;
+    touch-action: none;
+    cursor: grab;
+    opacity: 0.55;
+    background: radial-gradient(circle, currentColor 1.2px, transparent 1.6px) 0 0 / 7px 7px;
+}
+
+/* words and the email link rise out of blur */
+.slip .w {
+    display: inline-block;
+    animation: wordIn 0.95s var(--ease-out, ease) backwards;
+}
+
+@keyframes wordIn {
+    from {
+        opacity: 0;
+        transform: translateY(0.6em);
+        filter: blur(7px);
+    }
+}
+
+.slip a {
+    position: relative;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 0.4s var(--ease, ease);
+}
+
+.slip a:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .page-title .dev,
+    .wedge span,
+    .slip-wrap,
+    .slip .w {
+        animation: none !important;
+    }
+
+    .about-light {
+        display: none;
+    }
+}

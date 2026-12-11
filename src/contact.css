@@ -1,0 +1,142 @@
+/* Contact: a river at night.
+   The article is tall (its height is the length of the trip downstream) and the scene sits in a
+   sticky, viewport-sized frame inside it, like .landing-sticky. Sticky (not fixed) matters here:
+   .page animates `transform`, which would trap position: fixed children inside the page box. */
+
+.contact.contact-water {
+    --river-leg: 240svh;
+    /* scroll distance between two stops; raise it to drift slower */
+    position: relative;
+    padding: 0;
+    min-height: 0;
+}
+
+.river-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    background: var(--blue);
+}
+
+.water-host {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.water-host canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Real, focusable mailto link that tracks the email text floating in the scene */
+.water-link {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    visibility: hidden;
+    color: transparent;
+    text-decoration: none;
+    border-radius: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    will-change: transform, width, height;
+}
+
+.water-link:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 2px;
+}
+
+/* "scroll to drift downstream" cue, fades out once you start moving */
+.river-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1.75rem;
+    z-index: 2;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    font: 500 0.75rem var(--second-font);
+    letter-spacing: 0.16em;
+    color: var(--cream);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.river-hint::after {
+    content: "";
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(currentColor, transparent);
+    transform-origin: top;
+    animation: river-drip 2.4s ease-in-out infinite;
+}
+
+@keyframes river-drip {
+    0% {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+
+    40% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleY(1) translateY(12px);
+        opacity: 0;
+    }
+}
+
+/* Progress along the river: a thin rail with a tick per stop */
+.river-rail {
+    position: absolute;
+    right: var(--edge);
+    top: 50%;
+    z-index: 2;
+    width: 1px;
+    height: 34vh;
+    transform: translateY(-50%);
+    background: color-mix(in srgb, var(--cream) 16%, transparent);
+    pointer-events: none;
+}
+
+.river-rail i {
+    position: absolute;
+    left: 50%;
+    width: 7px;
+    height: 1px;
+    transform: translateX(-50%);
+    background: color-mix(in srgb, var(--cream) 40%, transparent);
+}
+
+.river-rail span {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+}
+
+@media (max-width: 600px) {
+    .contact.contact-water {
+        --river-leg: 200svh;
+    }
+
+    .river-rail {
+        right: 0.75rem;
+        height: 26vh;
+    }
+}
